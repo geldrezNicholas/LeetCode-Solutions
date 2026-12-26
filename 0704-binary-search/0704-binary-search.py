@@ -1,17 +1,15 @@
 class Solution:
-    def search(self, nums: List[int], target: int) -> int:
-        L, R = 0, len(nums)-1
+    def search(self, nums: list[int], target: int) -> int:
+        left, right = 0, len(nums) - 1
 
-        if target < nums[0] or target > nums[R]:
-            return -1
-        
-        while L <= R:
-            M = (L+R)//2
+        while left <= right:
+            mid = (left + right)//2
+            
+            if target < nums[mid]:
+                right = mid - 1
+            elif target > nums[mid]:
+                left = mid + 1
+            else:
+                return mid
 
-            if nums[M] < target:
-                L = M+1
-            elif nums[M] > target:
-                R = M-1
-            else: 
-                return M
         return -1
